@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Trends Analyzer - Demo Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .demos-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .demo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .demo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .standard { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .pro { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%); }
+        .lavazza { background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%); }
+
+        .demo-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .demo-description {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .demo-features {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tech-badge {
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .demo-title {
+                font-size: 1.2em;
+            }
+            
+            .tech-stack {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Social Trends Analyzer</h1>
+        <p class="subtitle">AI-Powered Social Media Trends Analysis & Video Generation</p>
+
+        <div class="demos-grid">
+            <!-- Standard Demo -->
+            <a href="web_demo.html" class="demo-card">
+                <div class="demo-header">
+                    <div class="demo-icon standard" style="color: white;">📊</div>
+                    <div>
+                        <div class="demo-title">Standard Demo</div>
+                    </div>
+                </div>
+                <p class="demo-description">
+                    Basic trends collection and analysis from all major social platforms. Perfect for getting started with multi-platform trend monitoring.
+                </p>
+                <div class="demo-features">
+                    <span class="feature-tag">Multi-platform</span>
+                    <span class="feature-tag">Real-time Analysis</span>
+                    <span class="feature-tag">Export Data</span>
+                </div>
+            </a>
+
+            <!-- Pro Demo -->
+            <a href="web_demo_pro.html" class="demo-card">
+                <div class="demo-header">
+                    <div class="demo-icon pro" style="color: white;">🎬</div>
+                    <div>
+                        <div class="demo-title">Pro Demo with VEO 3</div>
+                    </div>
+                </div>
+                <p class="demo-description">
+                    Advanced version with trend selection and AI video generation capabilities. Create engaging video content based on selected trends.
+                </p>
+                <div class="demo-features">
+                    <span class="feature-tag">Trend Selection</span>
+                    <span class="feature-tag">VEO 3 Integration</span>
+                    <span class="feature-tag">Video Creation</span>
+                    <span class="feature-tag">Multiple Styles</span>
+                </div>
+            </a>
+
+            <!-- Lavazza UK Demo -->
+            <a href="lavazza_uk_demo.html" class="demo-card">
+                <div class="demo-header">
+                    <div class="demo-icon lavazza" style="color: white;">☕</div>
+                    <div>
+                        <div class="demo-title">Lavazza UK Edition</div>
+                    </div>
+                </div>
+                <p class="demo-description">
+                    Customized for Lavazza UK with audience intelligence matching. Identifies trends that resonate with coffee-loving communities and brand values.
+                </p>
+                <div class="demo-features">
+                    <span class="feature-tag">Audience Matching</span>
+                    <span class="feature-tag">Coffee Focus</span>
+                    <span class="feature-tag">Brand Aligned</span>
+                    <span class="feature-tag">Smart Filters</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Built with modern web technologies</strong></p>
+            <div class="tech-stack">
+                <span class="tech-badge">📱 Responsive Design</span>
+                <span class="tech-badge">📊 Chart.js</span>
+                <span class="tech-badge">🎨 CSS3 Animations</span>
+                <span class="tech-badge">⚡ Vanilla JS</span>
+            </div>
+            <p style="margin-top: 20px; color: #999;">
+                © 2025 Social Trends Analyzer. Educational Demo.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

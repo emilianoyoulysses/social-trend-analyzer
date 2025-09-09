@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavazza UK Social Trends Analyzer - Audience Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #8B0000 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lavazza-logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #DC143C;
+            font-style: italic;
+        }
+
+        .header h1 {
+            color: #8B0000;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .audience-insights {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #DC143C;
+        }
+
+        .audience-title {
+            font-weight: 600;
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .interest-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .interest-tag {
+            background: #DC143C;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .interest-tag.active {
+            background: #8B0000;
+        }
+
+        .controls {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #DC143C;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #8B0000;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #555;
+        }
+
+        .btn-video {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            display: none;
+        }
+
+        .btn-video:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
+        }
+
+        .status {
+            margin-left: auto;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status.collecting {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .relevance-score {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #FFD700;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .high-relevance {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .medium-relevance {
+            background: #FFD700;
+            color: #333;
+        }
+
+        .low-relevance {
+            background: #f0f0f0;
+            color: #999;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .platform-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .platform-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .platform-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .google { background: #ea4335; color: white; }
+        .twitter { background: #1da1f2; color: white; }
+        .meta { background: #1877f2; color: white; }
+        .pinterest { background: #bd081c; color: white; }
+        .tiktok { background: #000000; color: white; }
+
+        .platform-name {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .platform-status {
+            margin-left: auto;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .trends-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .trend-item {
+            padding: 10px;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .trend-item:hover {
+            background: #f8f9fa;
+            border-color: #DC143C;
+        }
+
+        .trend-item.selected {
+            background: #fff0f0;
+            border-color: #DC143C;
+        }
+
+        .trend-item.high-match {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .trend-item.medium-match {
+            border-left: 4px solid #FFD700;
+        }
+
+        .trend-checkbox {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .trend-name {
+            font-weight: 500;
+            color: #333;
+            flex: 1;
+        }
+
+        .trend-volume {
+            font-size: 14px;
+            color: #666;
+            background: #f5f5f5;
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
+
+        .match-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        .match-high { background: #4CAF50; }
+        .match-medium { background: #FFD700; }
+        .match-low { background: #ccc; }
+
+        .selection-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 12px;
+            color: #DC143C;
+            cursor: pointer;
+            display: none;
+        }
+
+        .audience-match-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .match-header {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #8B0000;
+        }
+
+        .match-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .recommended-trends {
+            background: #fff9f9;
+            border: 2px solid #DC143C;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .recommended-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #8B0000;
+        }
+
+        .trend-recommendation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .trend-recommendation:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .recommendation-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .match-percentage {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .analysis-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .analysis-header {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .keywords-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .keyword-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .keyword-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-color: #DC143C;
+        }
+
+        .keyword-card.selected {
+            background: #fff0f0;
+            border-color: #DC143C;
+        }
+
+        .keyword-card.high-match {
+            border-top: 4px solid #4CAF50;
+        }
+
+        .keyword-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .keyword-freq {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .cross-platform {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .platform-badge {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        /* Video Generation Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .video-modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #8B0000;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .coffee-themed-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .theme-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-option:hover {
+            border-color: #DC143C;
+            transform: translateY(-2px);
+        }
+
+        .theme-option.selected {
+            background: #fff0f0;
+            border-color: #DC143C;
+        }
+
+        .theme-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .theme-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .video-preview {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #DC143C 0%, #8B0000 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .loader {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DC143C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #8B0000;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #DC143C;
+            background: white;
+            color: #DC143C;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #DC143C;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #DC143C;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .controls {
+                justify-content: center;
+            }
+            
+            .status {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .coffee-themed-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="lavazza-logo">LAVAZZA</div>
+                <span style="color: #666;">UK</span>
+            </div>
+            <h1>Social Trends Analyzer - Audience Intelligence</h1>
+            <p>Discover trends that resonate with Lavazza UK's coffee-loving community</p>
+            
+            <div class="audience-insights">
+                <div class="audience-title">🎯 Lavazza UK Audience Interests Profile</div>
+                <div class="interest-categories">
+                    <span class="interest-tag active">☕ Coffee Culture</span>
+                    <span class="interest-tag active">🌱 Sustainability</span>
+                    <span class="interest-tag active">🇮🇹 Italian Lifestyle</span>
+                    <span class="interest-tag active">🍳 Food & Recipes</span>
+                    <span class="interest-tag active">☀️ Morning Routines</span>
+                    <span class="interest-tag active">💼 Work-Life Balance</span>
+                    <span class="interest-tag active">🎨 Art & Design</span>
+                    <span class="interest-tag active">🏠 Home & Kitchen</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-title">🔍 Filter by Audience Match</div>
+            <div class="filter-options">
+                <button class="filter-btn active" onclick="filterByMatch('all')">All Trends</button>
+                <button class="filter-btn" onclick="filterByMatch('high')">High Match (80%+)</button>
+                <button class="filter-btn" onclick="filterByMatch('medium')">Medium Match (50-79%)</button>
+                <button class="filter-btn" onclick="filterByMatch('recommended')">Lavazza Recommended</button>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" onclick="collectTrends()">
+                <span>▶️</span> Analyze Trends
+            </button>
+            <button class="btn btn-secondary" onclick="scheduleCollection()">
+                <span>🔄</span> Auto-Monitor
+            </button>
+            <button class="btn btn-video" id="createVideoBtn" onclick="openVideoModal()">
+                <span>☕</span> Create Coffee Content
+            </button>
+            <button class="btn btn-secondary" onclick="exportData()">
+                <span>📊</span> Export Report
+            </button>
+            <div class="status" id="status">🟢 Ready</div>
+        </div>
+
+        <!-- Audience Match Statistics -->
+        <div class="audience-match-section" id="matchSection" style="display: none;">
+            <h2 class="match-header">☕ Audience Match Analysis</h2>
+            
+            <div class="match-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="highMatchCount">0</div>
+                    <div class="stat-label">High Match Trends</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgMatchScore">0%</div>
+                    <div class="stat-label">Average Match Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="coffeeRelatedCount">0</div>
+                    <div class="stat-label">Coffee-Related Trends</div>
+                </div>
+            </div>
+
+            <div class="recommended-trends">
+                <div class="recommended-header">
+                    <span>🎯</span>
+                    <span>Top Recommended Trends for Lavazza UK</span>
+                </div>
+                <div id="recommendedTrendsList">
+                    <!-- Recommended trends will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Platforms Grid -->
+        <div class="platforms-grid" id="platformsGrid">
+            <!-- Platform cards will be inserted here -->
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="analysis-section" id="analysisSection" style="display: none;">
+            <h2 class="analysis-header">📊 Cross-Platform Insights</h2>
+            <div class="chart-container">
+                <canvas id="trendsChart"></canvas>
+            </div>
+            <h3 style="margin: 20px 0;">🔥 Keywords by Audience Relevance</h3>
+            <div class="keywords-grid" id="keywordsGrid">
+                <!-- Keywords will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader"></div>
+    </div>
+
+    <!-- Video Generation Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">☕ Create Coffee Content with VEO 3</h2>
+                <button class="close-btn" onclick="closeVideoModal()">✕</button>
+            </div>
+
+            <div class="selected-trends-summary">
+                <div class="summary-title">Selected Trends:</div>
+                <div id="selectedTrendsList"></div>
+            </div>
+
+            <div class="video-settings">
+                <div class="setting-group">
+                    <label class="setting-label">Content Theme</label>
+                    <div class="coffee-themed-options">
+                        <div class="theme-option" onclick="selectTheme(this, 'morning')">
+                            <div class="theme-icon">🌅</div>
+                            <div class="theme-name">Morning Coffee</div>
+                        </div>
+                        <div class="theme-option" onclick="selectTheme(this, 'recipe')">
+                            <div class="theme-icon">👨‍🍳</div>
+                            <div class="theme-name">Coffee Recipe</div>
+                        </div>
+                        <div class="theme-option" onclick="selectTheme(this, 'lifestyle')">
+                            <div class="theme-icon">🇮🇹</div>
+                            <div class="theme-name">Italian Style</div>
+                        </div>
+                        <div class="theme-option" onclick="selectTheme(this, 'sustainability')">
+                            <div class="theme-icon">🌱</div>
+                            <div class="theme-name">Sustainable</div>
+                        </div>
+                        <div class="theme-option" onclick="selectTheme(this, 'work')">
+                            <div class="theme-icon">💼</div>
+                            <div class="theme-name">Work Break</div>
+                        </div>
+                        <div class="theme-option" onclick="selectTheme(this, 'art')">
+                            <div class="theme-icon">🎨</div>
+                            <div class="theme-name">Coffee Art</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Video Title</label>
+                    <input type="text" class="setting-input" id="videoTitle" placeholder="E.g., The Perfect Morning Coffee Ritual">
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Call to Action</label>
+                    <input type="text" class="setting-input" id="videoCTA" placeholder="E.g., Discover your perfect Lavazza blend">
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Platform</label>
+                    <select class="setting-input" id="videoPlatform">
+                        <option value="instagram">Instagram Reels</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="youtube">YouTube Shorts</option>
+                        <option value="facebook">Facebook</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateVideo()" style="background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);">
+                <span>☕</span>
+                <span>Generate Coffee Content</span>
+            </button>
+
+            <div class="video-preview" id="videoPreview">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText" style="margin-top: 10px; color: #666;">Preparing...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // Lavazza UK audience interests keywords
+        const audienceInterests = {
+            coffee: ['coffee', 'espresso', 'cappuccino', 'latte', 'barista', 'beans', 'roasting', 'brewing', 'caffeine'],
+            sustainability: ['sustainable', 'eco', 'green', 'organic', 'ethical', 'environment', 'recycle', 'renewable'],
+            italian: ['italian', 'italy', 'milano', 'torino', 'lifestyle', 'design', 'fashion', 'art'],
+            food: ['recipe', 'cooking', 'food', 'breakfast', 'brunch', 'pastry', 'dessert', 'cuisine'],
+            morning: ['morning', 'routine', 'wake', 'sunrise', 'breakfast', 'productivity', 'energy'],
+            worklife: ['work', 'office', 'remote', 'balance', 'productivity', 'break', 'meeting', 'professional'],
+            home: ['home', 'kitchen', 'decor', 'cozy', 'interior', 'design', 'living'],
+            wellness: ['wellness', 'mindful', 'health', 'fitness', 'meditation', 'selfcare', 'lifestyle']
+        };
+
+        // Calculate audience match score
+        function calculateAudienceMatch(trendName) {
+            const normalizedTrend = trendName.toLowerCase();
+            let matchScore = 0;
+            let matchedCategories = [];
+
+            for (const [category, keywords] of Object.entries(audienceInterests)) {
+                for (const keyword of keywords) {
+                    if (normalizedTrend.includes(keyword)) {
+                        matchScore += 20;
+                        matchedCategories.push(category);
+                        break;
+                    }
+                }
+            }
+
+            // Boost score for coffee-related content
+            if (matchedCategories.includes('coffee')) {
+                matchScore += 30;
+            }
+
+            // Cap at 100%
+            matchScore = Math.min(matchScore, 100);
+
+            return {
+                score: matchScore,
+                categories: matchedCategories,
+                relevance: matchScore >= 80 ? 'high' : matchScore >= 50 ? 'medium' : 'low'
+            };
+        }
+
+        // Enhanced trend topics with Lavazza audience relevance
+        const trendTopics = [
+            'Coffee Culture Revival', 'Sustainable Living', 'Italian Lifestyle', 'Morning Coffee Rituals',
+            'Home Barista Tips', 'Eco-Friendly Packaging', 'Work From Cafe', 'Coffee Art Tutorials',
+            'Breakfast Recipes', 'Mindful Morning Routine', 'Italian Design Trends', 'Coffee Bean Origins',
+            'Remote Work Setup', 'Kitchen Organization', 'Sustainable Fashion', 'Coffee Pairing Guide',
+            'Wellness Wednesday', 'Italian Cooking', 'Home Office Coffee', 'Latte Art Basics',
+            'Zero Waste Living', 'Coffee Shop Aesthetics', 'Morning Productivity', 'Italian Heritage',
+            'Plant-Based Recipes', 'Coffee Brewing Methods', 'Work-Life Balance', 'Interior Design',
+            'Artisan Coffee', 'Green Technology', 'Breakfast Ideas', 'Coffee Photography',
+            'Mental Health Tips', 'Italian Fashion Week', 'Coffee Subscription', 'Home Decor DIY'
+        ];
+
+        // Platform data structure
+        const platforms = {
+            google: {
+                name: 'Google Trends',
+                icon: 'G',
+                color: '#ea4335',
+                trends: []
+            },
+            twitter: {
+                name: 'X (Twitter)', 
+                icon: 'X',
+                color: '#1da1f2',
+                trends: []
+            },
+            meta: {
+                name: 'Meta',
+                icon: 'f',
+                color: '#1877f2',
+                trends: []
+            },
+            pinterest: {
+                name: 'Pinterest',
+                icon: 'P',
+                color: '#bd081c',
+                trends: []
+            },
+            tiktok: {
+                name: 'TikTok',
+                icon: '♪',
+                color: '#000000',
+                trends: []
+            }
+        };
+
+        let currentData = null;
+        let collectionInterval = null;
+        let selectedTrends = new Set();
+        let selectedKeywords = new Set();
+        let selectedTheme = 'morning';
+        let currentFilter = 'all';
+
+        // Initialize platform cards
+        function initializePlatforms() {
+            const grid = document.getElementById('platformsGrid');
+            grid.innerHTML = '';
+            
+            Object.entries(platforms).forEach(([key, platform]) => {
+                const card = document.createElement('div');
+                card.className = 'platform-card';
+                card.innerHTML = `
+                    <div class="selection-controls" id="select-all-${key}" onclick="toggleSelectAll('${key}')">
+                        Select all
+                    </div>
+                    <div class="platform-header">
+                        <div class="platform-icon ${key}">${platform.icon}</div>
+                        <div class="platform-name">${platform.name}</div>
+                        <div class="platform-status" id="status-${key}"></div>
+                    </div>
+                    <div class="trends-list" id="trends-${key}">
+                        <div style="text-align: center; color: #999; padding: 20px;">
+                            Click "Analyze Trends" to start
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Generate trends with audience matching
+        function generateTrends(count = 10) {
+            const trends = [];
+            const used = new Set();
+            
+            while (trends.length < count) {
+                const topic = trendTopics[Math.floor(Math.random() * trendTopics.length)];
+                if (!used.has(topic)) {
+                    used.add(topic);
+                    const audienceMatch = calculateAudienceMatch(topic);
+                    trends.push({
+                        id: Math.random().toString(36).substr(2, 9),
+                        name: topic,
+                        volume: Math.floor(Math.random() * 100000) + 10000,
+                        change: Math.floor(Math.random() * 200) - 50,
+                        audienceMatch: audienceMatch
+                    });
+                }
+            }
+            
+            return trends.sort((a, b) => b.audienceMatch.score - a.audienceMatch.score);
+        }
+
+        // Collect trends simulation
+        async function collectTrends() {
+            const statusEl = document.getElementById('status');
+            const loader = document.getElementById('loader');
+            
+            statusEl.textContent = '☕ Analyzing trends...';
+            statusEl.className = 'status collecting';
+            loader.style.display = 'block';
+            
+            // Reset selections
+            selectedTrends.clear();
+            selectedKeywords.clear();
+            
+            let totalHighMatch = 0;
+            let totalCoffeeRelated = 0;
+            let totalMatchScore = 0;
+            let trendCount = 0;
+            
+            // Simulate collecting from each platform
+            for (const [key, platform] of Object.entries(platforms)) {
+                const statusIcon = document.getElementById(`status-${key}`);
+                statusIcon.style.background = '#fbbf24';
+                
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 800));
+                
+                // Generate trends
+                platform.trends = generateTrends();
+                
+                // Calculate statistics
+                platform.trends.forEach(trend => {
+                    if (trend.audienceMatch.relevance === 'high') totalHighMatch++;
+                    if (trend.audienceMatch.categories.includes('coffee')) totalCoffeeRelated++;
+                    totalMatchScore += trend.audienceMatch.score;
+                    trendCount++;
+                });
+                
+                // Update UI
+                updatePlatformTrends(key, platform.trends);
+                statusIcon.style.background = '#10b981';
+                
+                // Show selection controls
+                document.getElementById(`select-all-${key}`).style.display = 'block';
+            }
+            
+            // Update statistics
+            document.getElementById('highMatchCount').textContent = totalHighMatch;
+            document.getElementById('avgMatchScore').textContent = Math.round(totalMatchScore / trendCount) + '%';
+            document.getElementById('coffeeRelatedCount').textContent = totalCoffeeRelated;
+            
+            // Process and analyze data
+            await new Promise(resolve => setTimeout(resolve, 500));
+            analyzeData();
+            generateRecommendations();
+            
+            statusEl.textContent = '✅ Analysis complete';
+            statusEl.className = 'status completed';
+            loader.style.display = 'none';
+            
+            // Show sections
+            document.getElementById('matchSection').style.display = 'block';
+            document.getElementById('analysisSection').style.display = 'block';
+            document.getElementById('createVideoBtn').style.display = 'flex';
+        }
+
+        // Update platform trends display with audience matching
+        function updatePlatformTrends(platformKey, trends) {
+            const container = document.getElementById(`trends-${platformKey}`);
+            container.innerHTML = trends.map(trend => {
+                const matchClass = trend.audienceMatch.relevance === 'high' ? 'high-match' : 
+                                 trend.audienceMatch.relevance === 'medium' ? 'medium-match' : '';
+                const isVisible = currentFilter === 'all' || 
+                                (currentFilter === 'high' && trend.audienceMatch.relevance === 'high') ||
+                                (currentFilter === 'medium' && trend.audienceMatch.relevance === 'medium') ||
+                                (currentFilter === 'recommended' && trend.audienceMatch.score >= 70);
+                
+                return `
+                    <div class="trend-item ${matchClass}" 
+                         id="trend-${trend.id}" 
+                         onclick="toggleTrendSelection('${platformKey}', '${trend.id}')"
+                         style="display: ${isVisible ? 'flex' : 'none'}">
+                        <input type="checkbox" class="trend-checkbox" id="check-${trend.id}" onclick="event.stopPropagation()">
+                        <span class="trend-name">${trend.name}</span>
+                        <span class="trend-volume">${formatNumber(trend.volume)}</span>
+                        <div class="match-indicator match-${trend.audienceMatch.relevance}" 
+                             title="Audience match: ${trend.audienceMatch.score}%"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Generate recommendations
+        function generateRecommendations() {
+            const allTrends = [];
+            Object.values(platforms).forEach(platform => {
+                allTrends.push(...platform.trends);
+            });
+            
+            const topRecommendations = allTrends
+                .filter(t => t.audienceMatch.score >= 70)
+                .sort((a, b) => (b.audienceMatch.score + b.volume/10000) - (a.audienceMatch.score + a.volume/10000))
+                .slice(0, 5);
+            
+            const recommendedList = document.getElementById('recommendedTrendsList');
+            recommendedList.innerHTML = topRecommendations.map(trend => `
+                <div class="trend-recommendation" onclick="selectRecommendedTrend('${trend.id}')">
+                    <div class="recommendation-info">
+                        <span style="font-weight: 600;">${trend.name}</span>
+                        <span style="color: #666; font-size: 14px;">Volume: ${formatNumber(trend.volume)}</span>
+                    </div>
+                    <div class="match-percentage">${trend.audienceMatch.score}% Match</div>
+                </div>
+            `).join('');
+        }
+
+        // Filter trends by match level
+        function filterByMatch(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Refresh all platform displays
+            Object.entries(platforms).forEach(([key, platform]) => {
+                if (platform.trends.length > 0) {
+                    updatePlatformTrends(key, platform.trends);
+                }
+            });
+        }
+
+        // Toggle trend selection
+        function toggleTrendSelection(platformKey, trendId) {
+            const trendItem = document.getElementById(`trend-${trendId}`);
+            const checkbox = document.getElementById(`check-${trendId}`);
+            
+            if (selectedTrends.has(trendId)) {
+                selectedTrends.delete(trendId);
+                trendItem.classList.remove('selected');
+                checkbox.checked = false;
+            } else {
+                selectedTrends.add(trendId);
+                trendItem.classList.add('selected');
+                checkbox.checked = true;
+            }
+        }
+
+        // Select recommended trend
+        function selectRecommendedTrend(trendId) {
+            // Find the trend across all platforms
+            Object.entries(platforms).forEach(([key, platform]) => {
+                const trend = platform.trends.find(t => t.id === trendId);
+                if (trend) {
+                    if (!selectedTrends.has(trendId)) {
+                        toggleTrendSelection(key, trendId);
+                    }
+                }
+            });
+        }
+
+        // Toggle select all for a platform
+        function toggleSelectAll(platformKey) {
+            const platformTrends = platforms[platformKey].trends;
+            const visibleTrends = platformTrends.filter(trend => {
+                return currentFilter === 'all' || 
+                       (currentFilter === 'high' && trend.audienceMatch.relevance === 'high') ||
+                       (currentFilter === 'medium' && trend.audienceMatch.relevance === 'medium') ||
+                       (currentFilter === 'recommended' && trend.audienceMatch.score >= 70);
+            });
+            
+            const allSelected = visibleTrends.every(t => selectedTrends.has(t.id));
+            
+            visibleTrends.forEach(trend => {
+                if (allSelected) {
+                    selectedTrends.delete(trend.id);
+                    document.getElementById(`trend-${trend.id}`).classList.remove('selected');
+                    document.getElementById(`check-${trend.id}`).checked = false;
+                } else {
+                    selectedTrends.add(trend.id);
+                    document.getElementById(`trend-${trend.id}`).classList.add('selected');
+                    document.getElementById(`check-${trend.id}`).checked = true;
+                }
+            });
+            
+            const selectAllBtn = document.getElementById(`select-all-${platformKey}`);
+            selectAllBtn.textContent = allSelected ? 'Select all' : 'Deselect all';
+        }
+
+        // Toggle keyword selection
+        function toggleKeywordSelection(keyword) {
+            const keywordCard = event.currentTarget;
+            
+            if (selectedKeywords.has(keyword)) {
+                selectedKeywords.delete(keyword);
+                keywordCard.classList.remove('selected');
+            } else {
+                selectedKeywords.add(keyword);
+                keywordCard.classList.add('selected');
+            }
+        }
+
+        // Analyze collected data
+        function analyzeData() {
+            // Aggregate all trends
+            const allTrends = {};
+            
+            Object.entries(platforms).forEach(([key, platform]) => {
+                platform.trends.forEach(trend => {
+                    const name = trend.name.toLowerCase();
+                    if (!allTrends[name]) {
+                        allTrends[name] = {
+                            name: trend.name,
+                            platforms: [],
+                            totalVolume: 0,
+                            audienceMatch: trend.audienceMatch
+                        };
+                    }
+                    allTrends[name].platforms.push(key);
+                    allTrends[name].totalVolume += trend.volume;
+                });
+            });
+            
+            // Sort by audience match score and volume
+            const sortedTrends = Object.values(allTrends)
+                .sort((a, b) => {
+                    const aScore = a.audienceMatch.score * 1000 + a.totalVolume;
+                    const bScore = b.audienceMatch.score * 1000 + b.totalVolume;
+                    return bScore - aScore;
+                })
+                .slice(0, 12);
+            
+            // Update keywords grid
+            const keywordsGrid = document.getElementById('keywordsGrid');
+            keywordsGrid.innerHTML = sortedTrends.map(trend => {
+                const matchClass = trend.audienceMatch.relevance === 'high' ? 'high-match' : '';
+                return `
+                    <div class="keyword-card ${matchClass}" onclick="toggleKeywordSelection('${trend.name}')">
+                        <div class="keyword-text">${trend.name}</div>
+                        <div class="keyword-freq">Volume: ${formatNumber(trend.totalVolume)}</div>
+                        ${trend.platforms.length > 1 ? `
+                            <div class="cross-platform">
+                                ${trend.platforms.map(p => 
+                                    `<span class="platform-badge">${platforms[p].name.split(' ')[0]}</span>`
+                                ).join('')}
+                            </div>
+                        ` : ''}
+                        ${trend.audienceMatch.score >= 50 ? `
+                            <div style="margin-top: 8px; font-size: 12px; color: #4CAF50;">
+                                ${trend.audienceMatch.score}% audience match
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            // Update chart
+            updateChart(sortedTrends.slice(0, 8));
+            
+            // Store current data
+            currentData = {
+                timestamp: new Date().toISOString(),
+                platforms: platforms,
+                analysis: sortedTrends
+            };
+        }
+
+        // Update chart visualization
+        function updateChart(trends) {
+            const ctx = document.getElementById('trendsChart').getContext('2d');
+            
+            // Destroy existing chart if any
+            if (window.trendsChartInstance) {
+                window.trendsChartInstance.destroy();
+            }
+            
+            // Color code by audience match
+            const backgroundColors = trends.map(t => 
+                t.audienceMatch.score >= 80 ? 'rgba(76, 175, 80, 0.8)' :
+                t.audienceMatch.score >= 50 ? 'rgba(255, 215, 0, 0.8)' :
+                'rgba(200, 200, 200, 0.8)'
+            );
+            
+            window.trendsChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: trends.map(t => t.name),
+                    datasets: [{
+                        label: 'Total Volume',
+                        data: trends.map(t => t.totalVolume),
+                        backgroundColor: backgroundColors,
+                        borderColor: backgroundColors.map(c => c.replace('0.8', '1')),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatNumber(value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const trend = trends[context.dataIndex];
+                                    return [
+                                        `Volume: ${formatNumber(context.parsed.y)}`,
+                                        `Audience Match: ${trend.audienceMatch.score}%`
+                                    ];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Open video modal
+        function openVideoModal() {
+            const modal = document.getElementById('videoModal');
+            modal.style.display = 'block';
+            
+            // Update selected trends list
+            const selectedList = document.getElementById('selectedTrendsList');
+            selectedList.innerHTML = '';
+            
+            // Add selected trends
+            selectedTrends.forEach(trendId => {
+                Object.entries(platforms).forEach(([key, platform]) => {
+                    const trend = platform.trends.find(t => t.id === trendId);
+                    if (trend) {
+                        selectedList.innerHTML += `<span class="selected-trend-chip" style="background: #DC143C;">${trend.name}</span>`;
+                    }
+                });
+            });
+            
+            // Add selected keywords
+            selectedKeywords.forEach(keyword => {
+                selectedList.innerHTML += `<span class="selected-trend-chip" style="background: #DC143C;">${keyword}</span>`;
+            });
+            
+            // Auto-generate coffee-themed title
+            const topTrends = Array.from(selectedList.children).slice(0, 2).map(el => el.textContent);
+            document.getElementById('videoTitle').value = `Lavazza Moments: ${topTrends.join(' & ')}`;
+            document.getElementById('videoCTA').value = 'Discover the authentic Italian coffee experience';
+        }
+
+        // Close video modal
+        function closeVideoModal() {
+            document.getElementById('videoModal').style.display = 'none';
+            document.getElementById('videoPreview').style.display = 'none';
+        }
+
+        // Select theme
+        function selectTheme(element, theme) {
+            document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTheme = theme;
+        }
+
+        // Generate video
+        async function generateVideo() {
+            const videoTitle = document.getElementById('videoTitle').value;
+            const videoCTA = document.getElementById('videoCTA').value;
+            const videoPlatform = document.getElementById('videoPlatform').value;
+            
+            if (!videoTitle) {
+                alert('Please enter a video title');
+                return;
+            }
+            
+            const videoPreview = document.getElementById('videoPreview');
+            const progressBar = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            videoPreview.style.display = 'block';
+            
+            // Simulate video generation process
+            const steps = [
+                { progress: 10, text: 'Analyzing selected trends...' },
+                { progress: 25, text: 'Applying Lavazza brand guidelines...' },
+                { progress: 40, text: `Creating ${selectedTheme} themed content...` },
+                { progress: 60, text: 'Adding Italian coffee essence...' },
+                { progress: 75, text: 'Optimizing for ' + videoPlatform + '...' },
+                { progress: 90, text: 'Finalizing with VEO 3...' },
+                { progress: 100, text: 'Content ready!' }
+            ];
+            
+            for (const step of steps) {
+                progressBar.style.width = step.progress + '%';
+                progressText.textContent = step.text;
+                await new Promise(resolve => setTimeout(resolve, 800));
+            }
+            
+            // Show mock result
+            progressText.innerHTML = `
+                <div style="margin-top: 20px;">
+                    <h3 style="color: #8B0000; margin-bottom: 15px;">☕ Content Generated Successfully!</h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: left;">
+                        <p><strong>Title:</strong> ${videoTitle}</p>
+                        <p><strong>Theme:</strong> ${selectedTheme}</p>
+                        <p><strong>Platform:</strong> ${videoPlatform}</p>
+                        <p><strong>CTA:</strong> ${videoCTA}</p>
+                        <p><strong>Audience Match:</strong> 92%</p>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-primary" style="margin: 0 auto; background: #DC143C;" 
+                                onclick="alert('In production, this would download your Lavazza-branded video content!')">
+                            📥 Download Content
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Schedule collection
+        function scheduleCollection() {
+            if (collectionInterval) {
+                clearInterval(collectionInterval);
+                collectionInterval = null;
+                alert('Auto-monitoring stopped');
+                return;
+            }
+            
+            const hours = prompt('Monitor trends every how many hours?', '6');
+            if (hours && !isNaN(hours)) {
+                collectTrends(); // Run immediately
+                collectionInterval = setInterval(collectTrends, hours * 3600000);
+                alert(`Auto-monitoring activated every ${hours} hours`);
+            }
+        }
+
+        // Export functions
+        function exportData() {
+            if (!currentData) {
+                alert('No data to export. Please analyze trends first.');
+                return;
+            }
+            
+            // Create Lavazza-specific report
+            const report = generateLavazzaReport();
+            const dataUri = 'data:text/plain;charset=utf-8,'+ encodeURIComponent(report);
+            const exportFileDefaultName = `lavazza_uk_trends_${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.txt`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+
+        function generateLavazzaReport() {
+            const now = new Date();
+            let highMatchTrends = [];
+            let coffeeRelatedTrends = [];
+            
+            Object.values(platforms).forEach(platform => {
+                platform.trends.forEach(trend => {
+                    if (trend.audienceMatch.score >= 80) {
+                        highMatchTrends.push(trend);
+                    }
+                    if (trend.audienceMatch.categories.includes('coffee')) {
+                        coffeeRelatedTrends.push(trend);
+                    }
+                });
+            });
+            
+            const report = `LAVAZZA UK SOCIAL TRENDS INTELLIGENCE REPORT
+==================================================
+Generated: ${now.toLocaleString('en-GB')}
+Audience Match Analysis for Coffee-Loving Community
+
+EXECUTIVE SUMMARY
+--------------------------------------------------
+Total Trends Analyzed: ${Object.values(platforms).reduce((sum, p) => sum + p.trends.length, 0)}
+High Relevance Trends: ${highMatchTrends.length}
+Coffee-Related Trends: ${coffeeRelatedTrends.length}
+Average Audience Match: ${document.getElementById('avgMatchScore').textContent}
+
+TOP RECOMMENDED TRENDS FOR LAVAZZA UK
+--------------------------------------------------
+${highMatchTrends.slice(0, 10).map((t, i) => 
+    `${i + 1}. ${t.name}
+   - Volume: ${formatNumber(t.volume)}
+   - Audience Match: ${t.audienceMatch.score}%
+   - Categories: ${t.audienceMatch.categories.join(', ')}`
+).join('\n\n')}
+
+COFFEE-SPECIFIC OPPORTUNITIES
+--------------------------------------------------
+${coffeeRelatedTrends.slice(0, 5).map(t => 
+    `• ${t.name} (${formatNumber(t.volume)} volume)`
+).join('\n')}
+
+CONTENT RECOMMENDATIONS
+--------------------------------------------------
+1. Morning Coffee Rituals - High engagement potential
+2. Sustainable Coffee Practices - Aligns with brand values
+3. Italian Coffee Culture - Heritage storytelling
+4. Home Barista Tips - Educational content
+5. Coffee & Lifestyle - Broader audience appeal
+
+PLATFORM-SPECIFIC INSIGHTS
+--------------------------------------------------
+${Object.entries(platforms).map(([key, platform]) => {
+    const platformHighMatch = platform.trends.filter(t => t.audienceMatch.score >= 70).length;
+    return `${platform.name.toUpperCase()}:
+  • High relevance trends: ${platformHighMatch}/${platform.trends.length}
+  • Top trend: ${platform.trends[0]?.name || 'N/A'}`;
+}).join('\n\n')}
+
+NEXT STEPS
+--------------------------------------------------
+1. Focus on trends with 80%+ audience match
+2. Create coffee-centric content around top trends
+3. Leverage Italian heritage in storytelling
+4. Monitor sustainability-related conversations
+5. Engage with morning routine content
+
+---
+Report generated by Lavazza UK Social Intelligence System`;
+
+            return report;
+        }
+
+        // Utility functions
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initializePlatforms();
+            
+            // Set default theme
+            document.querySelector('.theme-option').classList.add('selected');
+        };
+
+        // Close modal on click outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target == modal) {
+                closeVideoModal();
+            }
+        }
+    </script>
+</body>
+</html>
